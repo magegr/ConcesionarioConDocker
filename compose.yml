@@ -1,0 +1,44 @@
+services: 
+
+  db: 
+
+    image: magegr/sqlconcesionario:v1
+
+    container_name: contenedorConcesionario 
+
+    ports: 
+
+      - "3306:3306" 
+
+    networks: 
+
+      - mi-red 
+
+ 
+
+  app: 
+
+    image: magegr/phpconcesionario:v1
+
+    container_name: contenedorMiApp 
+
+    ports: 
+
+      - "8080:80" 
+
+    depends_on: 
+
+      - db 
+
+    networks: 
+
+      - mi-red 
+
+
+ 
+
+networks: 
+
+  mi-red: 
+
+    driver: bridge 
